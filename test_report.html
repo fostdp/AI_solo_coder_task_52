@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日志差异报告</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Consolas', 'Monaco', 'Courier New', monospace; background: #1e1e1e; color: #d4d4d4; line-height: 1.5; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        h1 { color: #569cd6; border-bottom: 2px solid #569cd6; padding-bottom: 10px; margin-bottom: 20px; }
+        .report-info { background: #2d2d30; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        .report-info h2 { color: #569cd6; margin-bottom: 15px; font-size: 1.1em; }
+        .report-info .info-item { margin: 8px 0; font-size: 0.9em; }
+        .report-info .info-label { color: #808080; display: inline-block; width: 100px; }
+        .report-info .info-value { color: #ce9178; word-break: break-all; }
+        .files-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px; }
+        .file-card { background: #3c3c3c; border-radius: 6px; padding: 15px; }
+        .file-card.file-a { border-left: 4px solid #4ec9b0; }
+        .file-card.file-b { border-left: 4px solid #f48771; }
+        .file-card h3 { color: #dcdcaa; margin-bottom: 10px; font-size: 1em; }
+        .file-card .file-path { color: #ce9178; word-break: break-all; font-size: 0.9em; margin-bottom: 8px; }
+        .file-card .file-meta { color: #808080; font-size: 0.85em; }
+        .file-card .file-meta span { margin-right: 15px; }
+        .summary { background: #2d2d30; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        .summary h2 { color: #569cd6; margin-bottom: 15px; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .stat { background: #3c3c3c; padding: 15px; border-radius: 6px; text-align: center; }
+        .stat .label { font-size: 0.9em; color: #808080; margin-bottom: 5px; }
+        .stat .value { font-size: 1.8em; font-weight: bold; }
+        .stat.only-a .value { color: #4ec9b0; }
+        .stat.only-b .value { color: #f48771; }
+        .stat.different .value { color: #dcdcaa; }
+        .stat.unchanged .value { color: #569cd6; }
+        .diff-table { width: 100%; border-collapse: collapse; background: #1e1e1e; }
+        .diff-table th { background: #2d2d30; color: #569cd6; padding: 12px; text-align: left; border-bottom: 2px solid #569cd6; position: sticky; top: 0; }
+        .diff-table td { padding: 8px 12px; border-bottom: 1px solid #3c3c3c; vertical-align: top; white-space: pre-wrap; word-break: break-all; }
+        .line-num { color: #808080; width: 60px; text-align: right; }
+        .marker { width: 30px; text-align: center; font-weight: bold; }
+        .content { font-size: 13px; }
+        .only-a { background: rgba(78, 201, 176, 0.15); }
+        .only-a .marker { color: #4ec9b0; }
+        .only-b { background: rgba(244, 135, 113, 0.15); }
+        .only-b .marker { color: #f48771; }
+        .different { background: rgba(220, 220, 170, 0.15); }
+        .different .marker { color: #dcdcaa; }
+        .unchanged { background: rgba(86, 156, 214, 0.05); }
+        .unchanged .marker { color: #808080; }
+        .ellipsis { text-align: center; color: #808080; font-style: italic; }
+        .ellipsis td { padding: 15px; }
+        .legend { display: flex; gap: 20px; margin-top: 15px; }
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .legend-color { width: 20px; height: 20px; border-radius: 3px; }
+        .legend-color.only-a { background: rgba(78, 201, 176, 0.3); }
+        .legend-color.only-b { background: rgba(244, 135, 113, 0.3); }
+        .legend-color.different { background: rgba(220, 220, 170, 0.3); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>日志差异报告</h1>
+        
+        <div class="report-info">
+            <h2>报告信息</h2>
+            <div class="info-item"><span class="info-label">生成时间:</span><span class="info-value">2026-05-04 10:09:00</span></div>
+            <div class="info-item"><span class="info-label">工具版本:</span><span class="info-value">logdiff 1.1</span></div>
+            
+            <div class="files-compare">
+                <div class="file-card file-a">
+                    <h3>文件 A (基准)</h3>
+                    <div class="file-path">test_log_a.txt</div>
+                    <div class="file-path">C:\Code\SOLO-CODER\AI_solo_coder_task_52\test_log_a.txt</div>
+                    <div class="file-meta">
+                        <span>大小: 523.00 B</span>
+                        <span>行数: 9</span>
+                        <span>修改时间: 2026-05-04 09:54:09</span>
+                    </div>
+                </div>
+                <div class="file-card file-b">
+                    <h3>文件 B (比较)</h3>
+                    <div class="file-path">test_log_b.txt</div>
+                    <div class="file-path">C:\Code\SOLO-CODER\AI_solo_coder_task_52\test_log_b.txt</div>
+                    <div class="file-meta">
+                        <span>大小: 574.00 B</span>
+                        <span>行数: 10</span>
+                        <span>修改时间: 2026-05-04 09:54:16</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary">
+            <h2>差异摘要</h2>
+            <div class="summary-grid">
+                <div class="stat only-a">
+                    <div class="label">仅在 A 中</div>
+                    <div class="value">0</div>
+                </div>
+                <div class="stat only-b">
+                    <div class="label">仅在 B 中</div>
+                    <div class="value">1</div>
+                </div>
+                <div class="stat different">
+                    <div class="label">内容不同</div>
+                    <div class="value">3</div>
+                </div>
+                <div class="stat unchanged">
+                    <div class="label">内容相同</div>
+                    <div class="value">6</div>
+                </div>
+            </div>
+            <div class="legend">
+                <div class="legend-item"><div class="legend-color only-a"></div><span>仅在 A 中出现</span></div>
+                <div class="legend-item"><div class="legend-color only-b"></div><span>仅在 B 中出现</span></div>
+                <div class="legend-item"><div class="legend-color different"></div><span>内容不同</span></div>
+            </div>
+        </div>
+
+        <table class="diff-table">
+            <thead>
+                <tr>
+                    <th>行号</th>
+                    <th></th>
+                    <th>内容</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="unchanged">
+                    <td class="line-num">2A</td>
+                    <td class="marker"> </td>
+                    <td class="content">2024-01-15 10:00:02,456 DEBUG Initializing component [1234]</td>
+                </tr>
+                <tr class="unchanged">
+                    <td class="line-num">3A</td>
+                    <td class="marker"> </td>
+                    <td class="content">2024-01-15 10:00:03,789 INFO Configuration loaded</td>
+                </tr>
+                <tr class="different">
+                    <td class="line-num">4A</td>
+                    <td class="marker">+</td>
+                    <td class="content">2024-01-15 10:00:04,012 WARNING Memory usage high: 85%</td>
+                </tr>
+                <tr class="different">
+                    <td class="line-num">4B</td>
+                    <td class="marker">-</td>
+                    <td class="content">2024-01-15 10:00:04,333 WARNING Memory usage high: 78%</td>
+                </tr>
+                <tr class="different">
+                    <td class="line-num">5A</td>
+                    <td class="marker">+</td>
+                    <td class="content">2024-01-15 10:00:05,234 ERROR Connection failed to server: 192.168.1.100</td>
+                </tr>
+                <tr class="different">
+                    <td class="line-num">5B</td>
+                    <td class="marker">-</td>
+                    <td class="content">2024-01-15 10:00:05,444 INFO Connection established to server: 192.168.1.101</td>
+                </tr>
+                <tr class="unchanged">
+                    <td class="line-num">6A</td>
+                    <td class="marker"> </td>
+                    <td class="content">2024-01-15 10:00:06,567 INFO Retrying connection</td>
+                </tr>
+                <tr class="unchanged">
+                    <td class="line-num">7A</td>
+                    <td class="marker"> </td>
+                    <td class="content">2024-01-15 10:00:07,890 DEBUG Request ID: 550e8400-e29b-41d4-a716-446655440000</td>
+                </tr>
+                <tr class="different">
+                    <td class="line-num">8A</td>
+                    <td class="marker">+</td>
+                    <td class="content">2024-01-15 10:00:08,123 INFO Connection successful</td>
+                </tr>
+                <tr class="different">
+                    <td class="line-num">8B</td>
+                    <td class="marker">-</td>
+                    <td class="content">2024-01-15 10:00:08,777 INFO Processing new task</td>
+                </tr>
+                <tr class="unchanged">
+                    <td class="line-num">9A</td>
+                    <td class="marker"> </td>
+                    <td class="content">2024-01-15 10:00:09,456 INFO Application ready</td>
+                </tr>
+                <tr class="only-b">
+                    <td class="line-num">10B</td>
+                    <td class="marker">-</td>
+                    <td class="content">2024-01-15 10:00:10,999 INFO Shutdown initiated</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

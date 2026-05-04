@@ -1,0 +1,10 @@
+2024-01-15 10:00:01,999 INFO Starting application
+2024-01-15 10:00:02,111 DEBUG Initializing component [5678]
+2024-01-15 10:00:03,222 INFO Configuration loaded
+2024-01-15 10:00:04,333 WARNING Memory usage high: 78%
+2024-01-15 10:00:05,444 INFO Connection established to server: 192.168.1.101
+2024-01-15 10:00:06,555 INFO Retrying connection
+2024-01-15 10:00:07,666 DEBUG Request ID: 123e4567-e89b-12d3-a456-426614174000
+2024-01-15 10:00:08,777 INFO Processing new task
+2024-01-15 10:00:09,888 INFO Application ready
+2024-01-15 10:00:10,999 INFO Shutdown initiated

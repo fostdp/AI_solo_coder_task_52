@@ -1,0 +1,9 @@
+2024-01-15 10:00:01,234 INFO Starting application
+2024-01-15 10:00:02,456 DEBUG Initializing component [1234]
+2024-01-15 10:00:03,789 INFO Configuration loaded
+2024-01-15 10:00:04,012 WARNING Memory usage high: 85%
+2024-01-15 10:00:05,234 ERROR Connection failed to server: 192.168.1.100
+2024-01-15 10:00:06,567 INFO Retrying connection
+2024-01-15 10:00:07,890 DEBUG Request ID: 550e8400-e29b-41d4-a716-446655440000
+2024-01-15 10:00:08,123 INFO Connection successful
+2024-01-15 10:00:09,456 INFO Application ready
